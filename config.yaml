@@ -1,0 +1,41 @@
+# LLM Configuration
+llm:
+  backend: ollama          # "ollama" or "groq"
+  ollama_model: llama3.2:3b
+  groq_model: llama3-8b-8192
+  max_tokens: 1024
+  temperature: 0.2         # Low = more factual, less creative
+
+# Embedding Configuration
+embedding:
+  model: paraphrase-multilingual-mpnet-base-v2
+  device: cpu              # "cpu" or "cuda" if you have GPU
+
+# Retrieval Configuration
+retrieval:
+  top_k: 4                 # Number of chunks to retrieve per query
+  chunk_size: 400          # Tokens per chunk
+  chunk_overlap: 60        # Overlap between consecutive chunks
+
+# Index paths
+index:
+  faiss_path: index/bhasha.index
+  meta_path: index/chunks_meta.json
+
+# Languages supported
+languages:
+  - code: en
+    name: English
+    flag: "🇬🇧"
+  - code: ml
+    name: Malayalam
+    flag: "🇮🇳"
+  - code: ta
+    name: Tamil
+    flag: "🇮🇳"
+  - code: hi
+    name: Hindi
+    flag: "🇮🇳"
+  - code: de
+    name: German
+    flag: "🇩🇪"

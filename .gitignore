@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables (never commit secrets)
+.env
+
+# FAISS index (large binary files, rebuild locally)
+index/
+
+# Downloaded model cache
+.cache/
+~/.cache/huggingface/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
