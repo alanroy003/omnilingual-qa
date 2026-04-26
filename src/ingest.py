@@ -91,13 +91,13 @@ def ingest_all(data_dir: str = "data/") -> list[dict]:
         pdf_path = os.path.join(data_dir, pdf_file)
         lang_code = detect_language_from_filename(pdf_file)
 
-        print(f"  📄 {pdf_file} [{lang_code.upper()}]", end=" ... ")
+        print(f"{pdf_file} [{lang_code.upper()}]", end=" ... ")
         pages = extract_text_from_pdf(pdf_path)
         chunks = chunk_pages(pages, pdf_file, lang_code, chunk_size, chunk_overlap)
         all_chunks.extend(chunks)
         print(f"{len(chunks)} chunks from {len(pages)} pages")
 
-    print(f"\n✅ Total chunks: {len(all_chunks)} across {len(pdf_files)} documents")
+    print(f"\nTotal chunks: {len(all_chunks)} across {len(pdf_files)} documents")
     return all_chunks
 
 
