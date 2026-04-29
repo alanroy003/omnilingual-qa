@@ -51,7 +51,7 @@ def build_index(embeddings: np.ndarray) -> faiss.Index:
 def save_index(
     index: faiss.Index,
     chunks: list[dict],
-    index_path: str = "index/bhasha.index",
+    index_path: str = "index/omnilingual.index",
     meta_path: str = "index/chunks_meta.json",
 ):
     """Persist FAISS index and chunk metadata to disk."""
@@ -63,7 +63,7 @@ def save_index(
     print(f"Metadata saved → {meta_path} ({len(chunks)} chunks)")
 
 def load_index(
-    index_path: str = "index/bhasha.index",
+    index_path: str = "index/omnilingual.index",
     meta_path: str = "index/chunks_meta.json",
 ) -> tuple[faiss.Index, list[dict]]:
     """Load persisted FAISS index and chunk metadata from disk."""
@@ -82,7 +82,7 @@ def build_full_index():
     """Full pipeline: ingest all PDFs → embed → save FAISS index."""
     config = load_config()
 
-    print("=== BHASHA BRIDGE — Index Builder ===\n")
+    print("=== Omnilingual QA — Index Builder ===\n")
     print("Step 1: Ingesting documents...")
     chunks = ingest_all()
 

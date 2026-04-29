@@ -19,7 +19,7 @@ retrieval:
 
 # Index paths
 index:
-  faiss_path: index/bhasha.index
+  faiss_path: index/omnilingual.index
   meta_path: index/chunks_meta.json
 
 # Languages supported

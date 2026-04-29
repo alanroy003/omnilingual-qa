@@ -4,7 +4,7 @@ from sentence_transformers import SentenceTransformer
 from src.embedder import get_model, load_index
 from src.utils import load_config, detect_language
 
-class BhashaRetriever:
+class OmnilingualRetriever:
     """
     Multilingual semantic retriever.
     Query in any language → embed → FAISS search → top-k chunks.
@@ -19,7 +19,7 @@ class BhashaRetriever:
             self.config["index"]["meta_path"],
         )
         self.top_k = self.config["retrieval"]["top_k"]
-        print("✅ BhashaRetriever ready.")
+        print("✅ OmnilingualRetriever ready.")
 
     def retrieve(self, query: str, top_k: int = None) -> list[dict]:
         """
@@ -51,7 +51,7 @@ class BhashaRetriever:
         return results
     
 if __name__ == "__main__":
-    retriever = BhashaRetriever()
+    retriever = OmnilingualRetriever()
 
     test_queries = [
         ("en", "What is the annual income benefit under PM-KISAN?"),

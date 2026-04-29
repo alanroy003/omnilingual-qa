@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "language": "en",
+    "query": "What is the annual income support provided under PM-KISAN?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "6000"
+  },
+  {
+    "id": 2,
+    "language": "en",
+    "query": "Who is eligible for PM-KISAN scheme?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "farmer"
+  },
+  {
+    "id": 3,
+    "language": "ml",
+    "query": "PM-KISAN-ൽ ഒരു കർഷകന് ലഭിക്കുന്ന വാർഷിക തുക എത്ര?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "6000"
+  },
+  {
+    "id": 4,
+    "language": "ml",
+    "query": "MGNREGA-ന്റെ ഉദ്ദേശ്യം എന്താണ്?",
+    "expected_source": "en_mgnrega.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 5,
+    "language": "ta",
+    "query": "PM-KISAN திட்டத்தின் கீழ் விவசாயிகளுக்கு கிடைக்கும் தொகை என்ன?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "6000"
+  },
+  {
+    "id": 6,
+    "language": "ta",
+    "query": "MGNREGA திட்டத்தின் முக்கிய நோக்கம் என்ன?",
+    "expected_source": "en_mgnrega.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 7,
+    "language": "hi",
+    "query": "PM-KISAN योजना के तहत किसानों को प्रति वर्ष कितनी आर्थिक सहायता मिलती है?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "6000"
+  },
+  {
+    "id": 8,
+    "language": "hi",
+    "query": "आयुष्मान भारत योजना का उद्देश्य क्या है?",
+    "expected_source": "hi_ayushman.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 9,
+    "language": "de",
+    "query": "Wie viel Geld erhalten Bauern pro Jahr unter PM-KISAN?",
+    "expected_source": "en_pm_kisan.pdf",
+    "expected_keyword": "6000"
+  },
+  {
+    "id": 10,
+    "language": "de",
+    "query": "Was sind die Ziele des MGNREGA-Programms?",
+    "expected_source": "en_mgnrega.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 11,
+    "language": "en",
+    "query": "What documents are required to apply for Ayushman Bharat?",
+    "expected_source": "hi_ayushman.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 12,
+    "language": "ml",
+    "query": "കേരള കാരുണ്യ ആരോഗ്യ സംരക്ഷണ പദ്ധതിയിൽ ആർക്ക് ചികിത്സ ലഭിക്കും?",
+    "expected_source": "ml_karunya.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 13,
+    "language": "ta",
+    "query": "தமிழ்நாட்டில் விவசாயிகளுக்கு என்ன நலத்திட்டங்கள் உள்ளன?",
+    "expected_source": "ta_tn_scheme.pdf",
+    "expected_keyword": ""
+  },
+  {
+    "id": 14,
+    "language": "en",
+    "query": "How many days of guaranteed employment does MGNREGA provide?",
+    "expected_source": "en_mgnrega.pdf",
+    "expected_keyword": "100"
+  },
+  {
+    "id": 15,
+    "language": "hi",
+    "query": "MGNREGA के तहत कितने दिन का रोजगार गारंटी मिलता है?",
+    "expected_source": "en_mgnrega.pdf",
+    "expected_keyword": "100"
+  }
+]

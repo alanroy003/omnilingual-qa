@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "language": "en",
+    "query": "What is the annual income support provided under PM-KISAN?...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "hi_ayushman.pdf",
+    "score": 0.6185,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 2,
+    "language": "en",
+    "query": "Who is eligible for PM-KISAN scheme?...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "hi_ayushman.pdf",
+    "score": 0.6948,
+    "source_hit": true,
+    "keyword_hit": false,
+    "passed": true
+  },
+  {
+    "id": 3,
+    "language": "ml",
+    "query": "PM-KISAN-ൽ ഒരു കർഷകന് ലഭിക്കുന്ന വാർഷിക തുക എത്ര?...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "ta_tn_scheme.pdf",
+    "score": 0.6582,
+    "source_hit": false,
+    "keyword_hit": false,
+    "passed": false
+  },
+  {
+    "id": 4,
+    "language": "ml",
+    "query": "MGNREGA-ന്റെ ഉദ്ദേശ്യം എന്താണ്?...",
+    "expected": "en_mgnrega.pdf",
+    "got": "ta_tn_scheme.pdf",
+    "score": 0.4629,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 5,
+    "language": "ta",
+    "query": "PM-KISAN திட்டத்தின் கீழ் விவசாயிகளுக்கு கிடைக்கும் தொகை என்...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "en_pm_kisan.pdf",
+    "score": 0.7341,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 6,
+    "language": "ta",
+    "query": "MGNREGA திட்டத்தின் முக்கிய நோக்கம் என்ன?...",
+    "expected": "en_mgnrega.pdf",
+    "got": "ta_tn_scheme.pdf",
+    "score": 0.5914,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 7,
+    "language": "hi",
+    "query": "PM-KISAN योजना के तहत किसानों को प्रति वर्ष कितनी आर्थिक सहा...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "en_pm_kisan.pdf",
+    "score": 0.7446,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 8,
+    "language": "hi",
+    "query": "आयुष्मान भारत योजना का उद्देश्य क्या है?...",
+    "expected": "hi_ayushman.pdf",
+    "got": "hi_ayushman.pdf",
+    "score": 0.7657,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 9,
+    "language": "de",
+    "query": "Wie viel Geld erhalten Bauern pro Jahr unter PM-KISAN?...",
+    "expected": "en_pm_kisan.pdf",
+    "got": "en_pm_kisan.pdf",
+    "score": 0.6433,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 10,
+    "language": "de",
+    "query": "Was sind die Ziele des MGNREGA-Programms?...",
+    "expected": "en_mgnrega.pdf",
+    "got": "en_mgnrega.pdf",
+    "score": 0.6264,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 11,
+    "language": "en",
+    "query": "What documents are required to apply for Ayushman Bharat?...",
+    "expected": "hi_ayushman.pdf",
+    "got": "en_mgnrega.pdf",
+    "score": 0.5653,
+    "source_hit": false,
+    "keyword_hit": true,
+    "passed": false
+  },
+  {
+    "id": 12,
+    "language": "ml",
+    "query": "കേരള കാരുണ്യ ആരോഗ്യ സംരക്ഷണ പദ്ധതിയിൽ ആർക്ക് ചികിത്സ ലഭിക്കു...",
+    "expected": "ml_karunya.pdf",
+    "got": "ta_tn_scheme.pdf",
+    "score": 0.9153,
+    "source_hit": false,
+    "keyword_hit": true,
+    "passed": false
+  },
+  {
+    "id": 13,
+    "language": "ta",
+    "query": "தமிழ்நாட்டில் விவசாயிகளுக்கு என்ன நலத்திட்டங்கள் உள்ளன?...",
+    "expected": "ta_tn_scheme.pdf",
+    "got": "en_pm_kisan.pdf",
+    "score": 0.6127,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 14,
+    "language": "en",
+    "query": "How many days of guaranteed employment does MGNREGA provide?...",
+    "expected": "en_mgnrega.pdf",
+    "got": "en_mgnrega.pdf",
+    "score": 0.6829,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  },
+  {
+    "id": 15,
+    "language": "hi",
+    "query": "MGNREGA के तहत कितने दिन का रोजगार गारंटी मिलता है?...",
+    "expected": "en_mgnrega.pdf",
+    "got": "en_mgnrega.pdf",
+    "score": 0.6431,
+    "source_hit": true,
+    "keyword_hit": true,
+    "passed": true
+  }
+]

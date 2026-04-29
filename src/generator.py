@@ -6,7 +6,7 @@ from src.utils import get_env_optional
 import time
 from src.utils import load_config, get_env_optional
 
-SYSTEM_PROMPT = """You are Bhasha Bridge, a helpful assistant that answers questions about Indian government welfare schemes.
+SYSTEM_PROMPT = """You are Omnilingual QA, a helpful assistant that answers questions about Indian government welfare schemes.
 
 RULES — follow these strictly:
 1. Answer ONLY using the context provided below. Do not use any outside knowledge.
@@ -108,9 +108,9 @@ def generate_answer(query: str, chunks: list[dict]) -> dict:
 
 if __name__ == "__main__":
     # End-to-end test: retriever + generator
-    from src.retriever import BhashaRetriever
+    from src.retriever import OmnilingualRetriever
 
-    retriever = BhashaRetriever()
+    retriever = OmnilingualRetriever()
 
     test_cases = [
         "What is the annual benefit amount under PM-KISAN?",

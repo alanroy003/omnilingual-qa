@@ -1,33 +1,15 @@
 # app.py
-
+import os
+import json
+import pandas as pd
 import streamlit as st
-import streamlit as st
-from src.retriever import BhashaRetriever
+from src.retriever import OmnilingualRetriever
 from src.generator import generate_answer
 from src.utils import detect_language, get_language_name, load_config
+from src.db import log_query, log_chunks, log_answer, is_db_available, get_connection
 
 st.set_page_config(
-    page_title="Bhasha Bridge",
-    page_icon="🌉",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-@st.cache_resource
-def load_pipeline():
-    """Load retriever once, cache across all user sessions."""
-    from src.retriever import BhashaRetriever
-    return BhashaRetriever()
-
-retriever = load_pipeline()
-
-st.title("🌉 Bhasha Bridge")
-st.caption("Cross-Lingual Q&A on Indian Government Scheme Documents")
-st.write("Pipeline loaded. UI coming next.")
-
-
-st.set_page_config(
-    page_title="Bhasha Bridge",
+    page_title="Omnilingual QA",
     page_icon="🌉",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -35,7 +17,6 @@ st.set_page_config(
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.image("docs/logo.png", use_column_width=True) if False else None  # optional logo
     st.title("⚙️ Settings")
 
     config = load_config()
@@ -60,7 +41,6 @@ with st.sidebar:
 
     st.divider()
     st.markdown("**Documents indexed:**")
-    import os, json
     if os.path.exists(config["index"]["meta_path"]):
         with open(config["index"]["meta_path"]) as f:
             meta = json.load(f)
@@ -69,14 +49,36 @@ with st.sidebar:
             st.markdown(f"📄 {s}")
     else:
         st.warning("No index found. Run: `python -m src.embedder`")
+
+    st.divider()
+    if st.button("📊 Show Query Stats", use_container_width=True):
+        if is_db_available():
+            try:
+                conn = get_connection()
+                cursor = conn.cursor(dictionary=True)
+                cursor.execute("SELECT detected_language, COUNT(*) as cnt FROM queries GROUP BY detected_language")
+                rows = cursor.fetchall()
+                cursor.close()
+                conn.close()
+
+                if rows:
+                    df = pd.DataFrame(rows)
+                    st.dataframe(df, hide_index=True)
+                else:
+                    st.info("No queries logged yet.")
+            except Exception as e:
+                st.error(f"Error fetching stats: {e}")
+        else:
+            st.info("MySQL not connected — stats unavailable.")
+
 @st.cache_resource
 def load_retriever():
-    return BhashaRetriever()
+    return OmnilingualRetriever()
 
 retriever = load_retriever()
 
 # ── Main area ─────────────────────────────────────────────────────────────────
-st.title("🌉 Bhasha Bridge")
+st.title("🌉 Omnilingual QA")
 st.caption("Ask about Indian government welfare schemes in any language.")
 
 # Language hint row
@@ -103,7 +105,7 @@ query = st.text_area(
     key="query_input",
 )
 
-ask_btn = st.button("🔍 Ask Bhasha Bridge", type="primary", use_container_width=True)
+ask_btn = st.button("🔍 Ask Omnilingual QA", type="primary", use_container_width=True)
 
 if ask_btn and query.strip():
     detected = detect_language(query)
@@ -114,7 +116,6 @@ if ask_btn and query.strip():
         chunks = retriever.retrieve(query, top_k=top_k)
 
     with st.spinner(f"Generating answer using {llm_backend}..."):
-        import os
         os.environ["LLM_BACKEND"] = llm_backend
         result = generate_answer(query, chunks)
 
@@ -140,6 +141,21 @@ if ask_btn and query.strip():
             st.markdown(chunk["text"])
             if i < len(chunks) - 1:
                 st.divider()
+
+    # ── Database Logging (Safe Inside Scope) ──────────────────────────────────
+    try:
+        query_id = log_query(
+            query_text=query,
+            detected_language=detected,
+            selected_language=detected,
+            llm_backend=result["backend"],
+            response_time_ms=result["response_time_ms"],
+            num_chunks=len(chunks),
+        )
+        log_chunks(query_id, chunks)
+        log_answer(query_id, result["answer"])
+    except Exception as log_error:
+        st.warning(f"Session processed successfully, but database logging failed: {log_error}")
 
 elif ask_btn:
     st.warning("Please enter a question.")

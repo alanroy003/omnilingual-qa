@@ -1,9 +1,9 @@
 -- Create database
-CREATE DATABASE IF NOT EXISTS bhasha_bridge
+CREATE DATABASE IF NOT EXISTS omnilingual_bridge
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE bhasha_bridge;
+USE omnilingual_bridge;
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- Table 1: Documents
