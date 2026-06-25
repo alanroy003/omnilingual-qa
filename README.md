@@ -7,8 +7,7 @@ A production-grade **Cross-Lingual Retrieval-Augmented Generation (RAG)** system
 The platform uses multilingual sentence embeddings to map semantic meaning from different languages into a shared vector space, enabling users to ask questions in one language and retrieve answers from documents written in another.
 
 ---
-
-## 🚀 Features
+![Project Image](docs/img-1.png)## 🚀 Features
 
 ### 🌐 Translation-Free Cross-Lingual Search
 
